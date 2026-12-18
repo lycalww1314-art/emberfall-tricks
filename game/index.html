@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tricks — bid, trump, outwit the Keeper</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand"><span class="brand-mark">◆</span> EMBERFALL <span>TRICKS</span></div>
+    <div class="hud-pill" id="hudRound">Round 1 / 3</div>
+    <div class="hud-pill trump-pill" id="hudTrump">Trump —</div>
+    <div class="hud-score you"><label>YOU</label><strong id="scoreYou">0</strong></div>
+    <div class="hud-vs">:</div>
+    <div class="hud-score keeper"><label>KEEPER</label><strong id="scoreKeeper">0</strong></div>
+    <div class="hud-pill" id="hudContract">Contract —</div>
+    <button id="btnSound" class="icon-btn" title="Sound on/off (M)">♪</button>
+    <button id="btnHelp" class="icon-btn" title="How to play (H)">?</button>
+  </header>
+
+  <main id="table">
+    <div class="felt-ring"></div>
+    <section id="keeperZone">
+      <div class="player-tag keeper-tag">
+        <div class="avatar keeper-avatar">♜</div>
+        <div><div class="pname">THE KEEPER</div><div class="pmeta" id="keeperMeta">bid — · tricks 0 · ◆ 0</div></div>
+        <div class="lanterns" id="keeperLanterns"></div>
+      </div>
+      <div id="keeperHand" class="hand hand-back"></div>
+    </section>
+
+    <section id="centerZone">
+      <div id="deckPile" title="Deck"></div>
+      <div id="trickZone">
+        <div class="trick-slot" id="slotKeeper"></div>
+        <div id="trickBanner"></div>
+        <div class="trick-slot" id="slotYou"></div>
+      </div>
+      <div id="gemPot"></div>
+    </section>
+
+    <aside class="plaque plaque-left">
+      <b>THE CONTRACT</b>
+      exact bid <span>+15</span><br>overtrick <span>+1</span> each<br>short <span>−4</span> per trick<br>trick +2 · gem ◆ +1
+    </aside>
+    <aside class="plaque plaque-right">
+      <b>THE SUITS</b>
+      <span style="color:#ff7a3c">▲ Ember</span><br>
+      <span style="color:#2ea8e0">● Tide</span><br>
+      <span style="color:#3cb371">◆ Thorn</span><br>
+      <span style="color:#e8b93b">★ Star</span>
+    </aside>
+
+    <div id="message" role="status"></div>
+
+    <section id="youZone">
+      <div id="yourHand" class="hand hand-face"></div>
+      <div class="player-tag you-tag">
+        <div class="avatar you-avatar">✦</div>
+        <div><div class="pname">YOU</div><div class="pmeta" id="youMeta">bid — · tricks 0 · ◆ 0</div></div>
+        <div class="lanterns" id="youLanterns"></div>
+      </div>
+    </section>
+
+    <div id="bidPanel" class="hidden">
+      <div class="bid-title">How many of the 9 tricks will you take?</div>
+      <div class="bid-sub" id="bidSub">Exact bid earns a +15 contract bonus. Every trick is worth 2, captured ◆ gems count too.</div>
+      <div id="bidButtons"></div>
+      <div class="bid-hint" id="bidHint"></div>
+    </div>
+
+    <div id="overlay" class="hidden"></div>
+  </main>
+
+  <footer id="foot">
+    <span>Click a glowing card — or keys <b>1–9</b> · <b>← →</b> + <b>Enter</b></span>
+    <span class="foot-sep">·</span><span>Follow the led suit if you can; trump beats all</span>
+    <span class="foot-sep">·</span><span>A ◆◆◆ &nbsp;K ◆◆ &nbsp;Q ◆</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

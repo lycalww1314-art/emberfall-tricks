@@ -3,6 +3,7 @@
 // Suits are told apart by colour AND shape: flame, drop, leaf, star.
 
 import { suitOf, rankLabel, gemsOf } from './cards.js';
+import { powerOf, isFace } from './powers.js';
 
 const PIP_PATHS = {
   flame: 'M50 6 C58 26 76 36 76 58 A26 26 0 1 1 24 58 C24 40 38 30 42 16 C46 26 50 30 54 34 C52 24 50 14 50 6 Z',
@@ -28,10 +29,13 @@ function gemRow(card) {
   return `<div class="gems" title="Capturing this card earns ${n} gem${n > 1 ? 's' : ''}">${'◆'.repeat(n)}</div>`;
 }
 
-export function cardElement(card, { trump = null, playable = false, selected = false, small = false } = {}) {
+export function cardElement(card, { trump = null, omenSuit = null, playable = false, selected = false, small = false, revealed = false } = {}) {
   const suit = suitOf(card.suit);
+  const power = powerOf(card);
+  const blessed = isFace(card) && card.suit === omenSuit;
   const el = document.createElement('div');
   el.className = 'card' + (small ? ' card-small' : '') + (card.suit === trump ? ' is-trump' : '')
+    + (blessed ? ' is-omen' : '') + (revealed ? ' revealed' : '')
     + (playable ? ' playable' : '') + (selected ? ' selected' : '');
   el.dataset.cardId = card.id;
   el.style.setProperty('--suit', suit.color);
@@ -40,9 +44,11 @@ export function cardElement(card, { trump = null, playable = false, selected = f
   const label = rankLabel(card.rank);
   el.innerHTML = `
     <div class="corner corner-tl"><span class="rank">${label}</span><span class="corner-glyph">${suit.glyph}</span></div>
-    <div class="card-center">${pipSvg(card.suit, small ? 30 : 46)}<div class="suit-name">${suit.name.toUpperCase()}</div>${gemRow(card)}</div>
+    <div class="card-center">${pipSvg(card.suit, small ? 28 : 44)}<div class="suit-name">${suit.name.toUpperCase()}</div>${gemRow(card)}</div>
     <div class="corner corner-br"><span class="rank">${label}</span><span class="corner-glyph">${suit.glyph}</span></div>
-    ${card.suit === trump ? '<div class="trump-ribbon">TRUMP</div>' : ''}`;
+    ${card.suit === trump ? '<div class="trump-ribbon">TRUMP</div>' : ''}
+    ${blessed ? '<div class="omen-badge">OMEN +1◆</div>' : ''}
+    ${power ? `<div class="power-label">${power.icon} ${power.name}</div>` : ''}`;
   return el;
 }
 

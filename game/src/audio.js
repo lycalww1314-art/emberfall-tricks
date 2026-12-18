@@ -64,4 +64,7 @@ export const sfx = {
   victory: () => [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => tone(f, { dur: 0.42, gain: 0.075, delay: i * 0.15 })),
   defeat: () => [440, 415, 349, 262].forEach((f, i) => tone(f, { type: 'triangle', dur: 0.45, gain: 0.065, delay: i * 0.2 })),
   denied: () => tone(160, { type: 'square', dur: 0.1, gain: 0.025 }),
+  power: () => { tone(880, { dur: 0.16, gain: 0.055 }); tone(1318, { dur: 0.24, gain: 0.05, delay: 0.08 }); },
+  streak: (n = 2) => [659, 880, 1108].slice(0, Math.min(3, n)).forEach((f, i) => tone(f, { dur: 0.2, gain: 0.05, delay: i * 0.07 })),
+  peek: () => tone(1568, { dur: 0.28, gain: 0.04, slide: -420 }),
 };

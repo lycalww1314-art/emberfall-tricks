@@ -31,22 +31,23 @@ export function trickGems(cards) {
   return cards.reduce((sum, c) => sum + gemsOf(c), 0);
 }
 
-// Round scoring. The contract is the heart of it:
+// Round scoring. The contract is the heart of it, and it cuts both ways
+// so calling your hand honestly is the winning line, never lowballing:
 //   exact bid  -> +15 bonus (call your hand right and it pays)
-//   overtricks -> only 1 point each (greed is cheap)
+//   overtricks -> -3 each (greed breaks the contract too)
 //   under bid  -> -4 per missing trick (a broken contract stings)
 //   every trick taken is worth 2, every captured gem 1.
 export function scoreRound({ bid, tricks, gems }) {
   const diff = tricks - bid;
   let contract = 0;
   if (diff === 0) contract = 15;
-  else if (diff > 0) contract = diff * 1;
+  else if (diff > 0) contract = diff * -3;
   else contract = diff * 4;
   const trickPoints = tricks * 2;
   return { contract, trickPoints, gemPoints: gems, total: contract + trickPoints + gems, exact: diff === 0, diff };
 }
 
 export function scoreLine(label, s) {
-  const verdict = s.exact ? 'exact contract +15' : s.diff > 0 ? `${s.diff} overtrick${s.diff > 1 ? 's' : ''} +${s.contract}` : `${-s.diff} short ${s.contract}`;
+  const verdict = s.exact ? 'exact contract +15' : s.diff > 0 ? `${s.diff} overtrick${s.diff > 1 ? 's' : ''} ${s.contract}` : `${-s.diff} short ${s.contract}`;
   return `${label}: ${verdict} · tricks +${s.trickPoints} · gems +${s.gemPoints} = ${s.total >= 0 ? '+' : ''}${s.total}`;
 }
